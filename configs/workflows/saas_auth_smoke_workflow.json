@@ -1,0 +1,48 @@
+{
+  "name": "saas_auth_smoke_workflow",
+  "description": "Socket-free SaaS auth checks via mocked transport (api_key, bearer env, oauth client credentials).",
+  "tasks": [
+    {
+      "task_id": "saas_health_with_api_key",
+      "adapter_name": "saas_http",
+      "action": "request",
+      "payload": {
+        "url": "https://mock.local/secure/api-key",
+        "method": "GET",
+        "auth": {
+          "type": "api_key",
+          "header": "X-API-Key",
+          "value_env": "LWC_SAAS_API_KEY"
+        }
+      }
+    },
+    {
+      "task_id": "saas_health_with_bearer_env",
+      "adapter_name": "saas_http",
+      "action": "request",
+      "payload": {
+        "url": "https://mock.local/secure/bearer",
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "token_env": "LWC_SAAS_BEARER_TOKEN"
+        }
+      }
+    },
+    {
+      "task_id": "saas_health_with_oauth_client_credentials",
+      "adapter_name": "saas_http",
+      "action": "request",
+      "payload": {
+        "url": "https://mock.local/secure/oauth",
+        "method": "GET",
+        "auth": {
+          "type": "oauth_client_credentials",
+          "token_url": "https://mock.local/oauth/token",
+          "client_id_env": "LWC_SAAS_OAUTH_CLIENT_ID",
+          "client_secret_env": "LWC_SAAS_OAUTH_CLIENT_SECRET"
+        }
+      }
+    }
+  ]
+}

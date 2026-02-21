@@ -1,0 +1,11 @@
+# Default owners
+* @core-maintainers
+
+# Security-sensitive code
+src/local_workflow_core/audit/ @security-maintainers
+src/local_workflow_core/policy/ @security-maintainers
+
+# Governance docs
+SECURITY.md @security-maintainers
+GOVERNANCE.md @core-maintainers
+RELEASING.md @release-managers

@@ -1,0 +1,15 @@
+{
+  "actor": "example-user",
+  "tasks": [
+    {
+      "task_id": "task-001",
+      "adapter_name": "in_memory",
+      "action": "echo",
+      "payload": {
+        "message": "hello local-workflow-core"
+      },
+      "retries": 0
+    }
+  ]
+}
+

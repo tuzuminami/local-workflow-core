@@ -1,0 +1,4 @@
+entry_id,debit,credit,account
+JE-001,1200,1200,sales
+JE-002,500,450,receivable
+JE-003,300,300,cash

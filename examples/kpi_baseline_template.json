@@ -1,0 +1,30 @@
+{
+  "template_version": "1.0",
+  "metrics_scope": "production",
+  "kpis": {
+    "lock_in_ratio": {
+      "unit": "ratio",
+      "baseline": null,
+      "target": null,
+      "observed_on": "YYYY-MM-DD"
+    },
+    "excel_manual_fix_ratio": {
+      "unit": "ratio",
+      "baseline": null,
+      "target": null,
+      "observed_on": "YYYY-MM-DD"
+    },
+    "audit_completeness": {
+      "unit": "ratio",
+      "baseline": null,
+      "target": null,
+      "observed_on": "YYYY-MM-DD"
+    },
+    "lead_time_for_rollout": {
+      "unit": "days",
+      "baseline": null,
+      "target": null,
+      "observed_on": "YYYY-MM-DD"
+    }
+  }
+}

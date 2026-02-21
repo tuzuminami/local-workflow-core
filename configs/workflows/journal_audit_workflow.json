@@ -1,0 +1,33 @@
+{
+  "name": "journal_audit_workflow",
+  "description": "Detect debit/credit imbalance from journal entries.",
+  "tasks": [
+    {
+      "task_id": "load_journal_entries",
+      "adapter_name": "csv",
+      "action": "load_csv",
+      "payload": {
+        "path": "examples/data/journal_entries.csv"
+      }
+    },
+    {
+      "task_id": "canonicalize_journal",
+      "adapter_name": "canonical",
+      "action": "canonical_from_rows",
+      "payload": {
+        "rows": "$task.load_journal_entries.rows",
+        "source_system": "excel_journal",
+        "entity_type": "journal_entry"
+      }
+    },
+    {
+      "task_id": "check_journal_balance",
+      "adapter_name": "in_memory",
+      "action": "detect_journal_imbalance",
+      "payload": {
+        "rows": "$task.load_journal_entries.rows"
+      }
+    }
+  ]
+}
+

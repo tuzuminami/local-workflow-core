@@ -1,0 +1,32 @@
+{
+  "name": "invoice_reconciliation_workflow",
+  "description": "Reconcile invoices and payments loaded from CSV files.",
+  "tasks": [
+    {
+      "task_id": "load_invoices",
+      "adapter_name": "csv",
+      "action": "load_csv",
+      "payload": {
+        "path": "examples/data/invoices.csv"
+      }
+    },
+    {
+      "task_id": "load_payments",
+      "adapter_name": "csv",
+      "action": "load_csv",
+      "payload": {
+        "path": "examples/data/payments.csv"
+      }
+    },
+    {
+      "task_id": "reconcile_invoices",
+      "adapter_name": "in_memory",
+      "action": "reconcile_invoice_payment",
+      "payload": {
+        "invoices": "$task.load_invoices.rows",
+        "payments": "$task.load_payments.rows"
+      }
+    }
+  ]
+}
+

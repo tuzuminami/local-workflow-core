@@ -1,0 +1,34 @@
+{
+  "name": "order_intake_workflow",
+  "description": "Load order data from CSV, normalize to canonical schema, and summarize amount.",
+  "tasks": [
+    {
+      "task_id": "load_orders",
+      "adapter_name": "csv",
+      "action": "load_csv",
+      "payload": {
+        "path": "examples/data/orders.csv"
+      }
+    },
+    {
+      "task_id": "canonicalize_orders",
+      "adapter_name": "canonical",
+      "action": "canonical_from_rows",
+      "payload": {
+        "rows": "$task.load_orders.rows",
+        "source_system": "excel_orders",
+        "entity_type": "order"
+      }
+    },
+    {
+      "task_id": "summarize_order_amount",
+      "adapter_name": "in_memory",
+      "action": "summarize_amounts",
+      "payload": {
+        "rows": "$task.load_orders.rows",
+        "field": "amount"
+      }
+    }
+  ]
+}
+

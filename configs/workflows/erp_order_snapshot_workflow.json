@@ -1,0 +1,35 @@
+{
+  "name": "erp_order_snapshot_workflow",
+  "description": "Query ERP orders via sqlite adapter and summarize amount.",
+  "tasks": [
+    {
+      "task_id": "query_erp_orders",
+      "adapter_name": "erp_sqlite",
+      "action": "query",
+      "payload": {
+        "db_path": "examples/data/erp_sample.db",
+        "sql": "SELECT order_id, customer_id, amount, currency FROM erp_orders ORDER BY order_id"
+      }
+    },
+    {
+      "task_id": "canonicalize_erp_orders",
+      "adapter_name": "canonical",
+      "action": "canonical_from_rows",
+      "payload": {
+        "rows": "$task.query_erp_orders.rows",
+        "source_system": "erp_sqlite",
+        "entity_type": "order"
+      }
+    },
+    {
+      "task_id": "summarize_erp_order_amount",
+      "adapter_name": "in_memory",
+      "action": "summarize_amounts",
+      "payload": {
+        "rows": "$task.query_erp_orders.rows",
+        "field": "amount"
+      }
+    }
+  ]
+}
+

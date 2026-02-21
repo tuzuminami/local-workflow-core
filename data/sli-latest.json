@@ -1,0 +1,14 @@
+{
+  "audit_event_count": 20,
+  "chain_breaks": 0,
+  "dependency_call_ratio": 0.666667,
+  "shadow_matched": 0,
+  "shadow_mismatch": 0,
+  "shadow_mismatch_rate": 0.0,
+  "task_failed": 0,
+  "task_succeeded": 12,
+  "workflow_completed": 4,
+  "workflow_completion_rate": 1.0,
+  "workflow_started": 4,
+  "workflow_success_rate": 1.0
+}

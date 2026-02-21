@@ -1,0 +1,5 @@
+order_id,customer_id,amount,currency
+ORD-001,CUST-001,1200,JPY
+ORD-002,CUST-002,950,JPY
+ORD-003,CUST-003,700,JPY
+

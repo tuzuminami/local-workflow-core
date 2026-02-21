@@ -1,0 +1,5 @@
+payment_id,invoice_id,amount,currency
+PAY-001,INV-001,1200,JPY
+PAY-002,INV-002,450,JPY
+PAY-003,INV-003,300,JPY
+
