@@ -184,6 +184,18 @@ make verify-governance-offline
 - `LWC_CANARY_PERCENT=0..100`
 - `LWC_AUDIT_PATH=<path>`
 
+## オペレータ向けWebコンソール（非エンジニア経路）
+- ブラウザUIで `run_workflow`、`rollout_guard_offline`、`sli_gate_offline`、`audit_integrity_gate_offline`、`checksum_gate_offline` を順番に実行するステップを提示します。
+- オペレータは `shadow -> canary -> full` といった段階移行をクリック操作で進められ、`CANARY_HOLD`/`ROLLBACK` 判定が出ると通知を受け取り次のアクション候補が表示されます。
+- CLIは引き続き利用可能ですが、UIは同じコマンドを説明付きで可視化し、非エンジニアでも安全に操作できるようガイドします。
+
+### オペレータステージマイグレーションの実装
+- `scripts/operator_stage_migration.py` は CLI シーケンスを順次実行してステップごとの JSON 要約を出力します（UI/自動化との連携用）。  
+- `scripts/operator_stage_api.py` は HTTP エンドポイント（`POST /run-stage`, `POST /run-rollback`）を公開し、非エンジニア UI が同じ JSON を取得できるようにします。レスポンスには `session_id`/`operator_id`/`stage`/`workflow`/`success`/`summary` を含む `session` ブロックが含まれ、UI と監査が同じテレメトリを参照できます。  
+- `scripts/operator_stage_ci.py` は CI 用ラッパーで、指定ワークフローを実行して `artifacts/operator_stage_summary.json` に結果を記録し、ゲート失敗で非ゼロ終了コードを返します。  
+- 操作結果は `data/operator_stage_sessions.jsonl` に追記され、`session_id`/`operator_id`/`stage`/`workflow`/`steps`/`success` を含む JSON が UI と監査担当者に提供されます。  
+- `scripts/operator_stage_rollback.py` は rollback 判断専用の gate シーケンスで、rollout guard・SLI gate・audit integrity gate・checksum gate を順次実行し、その JSON 要約を UI に返します。
+
 ## Adapters
 - `in_memory`: ローカル補助アクション（`echo`, `summarize_amounts`, 照合チェック）
 - `csv`: ローカルCSV取り込み（`load_csv`, `lookup_csv`）

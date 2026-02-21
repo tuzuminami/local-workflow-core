@@ -182,6 +182,18 @@ Target summary:
 - `LWC_CANARY_PERCENT=0..100`
 - `LWC_AUDIT_PATH=<path>`
 
+## Operator Web Console (Non-Engineer Path)
+- Provide a lightweight browser UI that sequences `run_workflow`, `rollout_guard_offline`, `sli_gate_offline`, `audit_integrity_gate_offline`, and `checksum_gate_offline` in one guided workflow.
+- Operators drive staged migration (`shadow -> canary -> full`) by clicking the recommended next step; the console records gate outputs, alerts on `CANARY_HOLD`/`ROLLBACK`, and preserves audit snapshots for compliance reviews.
+- Shell scripts remain available for automation, while the UI surfaces the same commands with contextual explanations so non-engineers can execute migrations safely.
+
+### Operator Stage Migration Services
+- `scripts/operator_stage_migration.py` orchestrates the CLI sequence and emits a JSON report per stage (useful for operator UIs and automation).  
+- `scripts/operator_stage_api.py` exposes that workflow via HTTP endpoints (`POST /run-stage`, `POST /run-rollback`) and mirrors the CLI summary for UI consumption. The response includes a `session` block (with `session_id`, `operator_id`, `stage`, `workflow`, `success`, and `summary`) so UI and auditors share the same telemetry.
+- `scripts/operator_stage_ci.py` is the CI-friendly runner that executes the orchestrator, persists the JSON summary to `artifacts/operator_stage_summary.json`, and returns a nonzero exit code on gate failure.
+- Operator-stage interactions append session metadata to `data/operator_stage_sessions.jsonl`. Each entry includes `session_id`, `operator_id`, `stage`, `workflow`, `success`, and the JSON `summary` emitted by the scripts, enabling UI and auditors to replay sessions.
+- `scripts/operator_stage_rollback.py` provides a rollback-focused gate flow that replays rollout guard, SLI gate, audit integrity gate, and checksum gate, returning a JSON summary that the UI can display when rollback decisions are triggered.
+
 ## Adapters
 - `in_memory`: local utility actions (`echo`, `summarize_amounts`, reconciliation checks)
 - `csv`: local CSV ingestion (`load_csv`, `lookup_csv`)

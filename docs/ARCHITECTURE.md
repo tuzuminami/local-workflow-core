@@ -68,6 +68,11 @@ Control responsibilities:
 - `gate-offline`: enforce OSS governance/security inputs.
 - `checksum-gate-offline`: enforce checksum integrity against the reference manifest.
 
+## Operator Experience
+- A lightweight web console orchestrates the workflow described above for non-engineer operators.  
+- The console sequences each gate command, surfaces `shadow/canary/full` transitions, and highlights enforcement results (`CANARY_HOLD`, `ROLLBACK`) so that stage migration can proceed without shell usage.  
+- Execution evidence (SLI JSON, audit logs, gate output) is archived for compliance, mirroring the CLI steps in `make verify-governance-offline`.
+
 ## Task-to-Task Data References
 Workflow payload supports references:
 - `$task.<task_id>`: full output of a previous task.
